@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Message</title>
+      <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    form { display: grid; gap: .6rem; background:#f8f9fb; padding: 1rem; border-radius:8px; box-shadow: 0 2px 6px rgba(0,0,0,.06);}
+    label { font-weight:600; font-size:.95rem; }
+    input[type="text"], textarea, input[type="datetime-local"] {
+      width:100%; padding:.6rem; border:1px solid #d6dce5; border-radius:6px; font-size: .95rem;
+    }
+    textarea { min-height:100px; resize:vertical; }
+    .row { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+    button { padding:.6rem .9rem; border:none; background:#2563eb; color:white; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+    <h1>Send a chat</h1>
+  <form id="chatForm" method="POST" action="/chats">
+    <div>
+      <label for="from">From</label>
+      <input id="from" name="from" type="text" placeholder="Sender name " required />
+    </div>
+
+    <div>
+      <label for="to">Received To</label>
+      <input id="to" name="to" type="text" placeholder="receiver name" />
+    </div>
+
+    <div>
+      <label for="message">Message</label>
+      <textarea id="msg" name="msg" placeholder="Type your message here..." required></textarea>
+    </div>
+
+
+    <div class="row">
+      <button type="submit">Submit</button>
+      <div id="status" style="margin-left:auto"></div>
+    </div>
+
+  </form>
+</body>
+</html>
